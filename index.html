@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Тренажер к сессии в стиле Academo: Налоги и Финансовый учет." />
+  <title>Тренажер к сессии — Экзаменационная платформа</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Тренажер к сессии</span>
+          <span class="brand-sub">Экзаменационная платформа</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="openAiSettingsBtn">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span class="hide-xs">ИИ (Gemini)</span>
+          <span class="show-xs">ИИ</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="headerExitBtn">
+          На главную
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app" aria-live="polite">
+    <div class="card loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Загрузка баз вопросов...</p>
+    </div>
+  </main>
+
+  <!-- Modal: Gemini API Settings -->
+  <div class="modal-backdrop hidden" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="aiModalTitle">Настройки ИИ (Gemini API)</h2>
+        <button type="button" class="icon-close" data-close-modal="aiModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          Ключ хранится <strong>только локально в браузере</strong> (<code>localStorage</code>) и никуда не отправляется, кроме прямых запросов к Google Gemini API (<code>gemini-3.5-flash-lite</code>).
+        </p>
+        <label class="field-label" for="geminiKeyInput">Gemini API Key</label>
+        <input
+          type="password"
+          id="geminiKeyInput"
+          class="text-input"
+          placeholder="AIza..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p class="field-hint" id="aiKeyStatusText">Ключ не задан. Тесты и самопроверка полностью работают без ключа.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-outline" id="clearAiKeyBtn">Удалить ключ</button>
+        <button type="button" class="btn btn-primary" id="saveAiKeyBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Finish Exam -->
+  <div class="modal-backdrop hidden" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="finishModalTitle">Завершить экзамен?</h2>
+        <button type="button" class="icon-close" data-close-modal="finishModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="finishModalMessage">Вы уверены, что хотите завершить попытку и перейти к результатам?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="finishModal">Вернуться к тесту</button>
+        <button type="button" class="btn btn-primary" id="confirmFinishBtn">Да, завершить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reference Chart of Accounts -->
+  <div class="modal-backdrop hidden" id="accountsModal" role="dialog" aria-modal="true" aria-labelledby="accountsModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="accountsModalTitle">Справочник бухгалтерских счетов (РК)</h2>
+        <button type="button" class="icon-close" data-close-modal="accountsModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap" id="accountsModalContent"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="accountsModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
