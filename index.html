@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Тренажер к финальному экзамену по налогам РК в стиле Academo со шпаргалкой по 15 лекциям." />
-  <title>Налоги РК — Тренажер и шпаргалка к экзамену</title>
+  <meta name="description" content="Тренажер к сессии в стиле Academo: Налоги РК (со шпаргалкой по 15 лекциям) и Инвестиции в ценные бумаги (ИЦБ)." />
+  <title>Тренажер к сессии — Налоги РК и ИЦБ</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="На главную">
-        <span class="brand-mark" aria-hidden="true">Н</span>
+        <span class="brand-mark" aria-hidden="true">А</span>
         <span class="brand-text">
-          <span class="brand-title">Налоги РК</span>
-          <span class="brand-sub">Тренажер к экзамену</span>
+          <span class="brand-title">Сессия РК</span>
+          <span class="brand-sub">Налоги РК и ИЦБ</span>
         </span>
       </button>
 
       <nav class="header-nav" aria-label="Основная навигация">
         <button type="button" class="nav-tab active" id="tabTestBtn">Тест</button>
-        <button type="button" class="nav-tab" id="tabCheatBtn">Шпаргалка</button>
+        <button type="button" class="nav-tab" id="tabCheatBtn" title="Шпаргалка по 15 лекциям (Налоги РК)">Шпаргалка</button>
         <button type="button" class="btn btn-ghost btn-sm" id="openAiSettingsBtn" title="Настройки Gemini API">
           <span class="status-dot" id="aiStatusDot"></span>
           <span class="hide-xs">ИИ (Gemini)</span>
@@ -33,7 +33,7 @@
   <main class="container" id="app" aria-live="polite">
     <div class="card loading-card">
       <div class="spinner" aria-hidden="true"></div>
-      <p>Загрузка базы вопросов и шпаргалки...</p>
+      <p>Загрузка баз вопросов и шпаргалки...</p>
     </div>
   </main>
 
@@ -57,7 +57,7 @@
           autocomplete="off"
           spellcheck="false"
         />
-        <p class="field-hint" id="aiKeyStatusText">Ключ не задан. Тестирование и шпаргалка полностью работают без ключа.</p>
+        <p class="field-hint" id="aiKeyStatusText">Ключ не задан. Все тесты, шпаргалка, каталоги и самопроверка полностью работают без ключа.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-danger-outline" id="clearAiKeyBtn">Удалить ключ</button>
